@@ -3,7 +3,7 @@
 // Der Dateiname muss so bleiben, die Oberfläche meldet denselben an.
 //
 // VERSION bei jeder Änderung am Starter erhöhen, sonst behalten die Handys die alten Dateien.
-const VERSION = 1;
+const VERSION = 2;
 const CACHE = `hof-starter-${VERSION}`;
 const FILES = [
 	'index.html', 'app.css', 'starter.js', 'link.js', 'ui.js', 'store.js', 'bridge.js', 'jsQR.js', 'manifest.webmanifest',

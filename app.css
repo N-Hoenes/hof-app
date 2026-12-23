@@ -2,7 +2,8 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; font: 18px/1.5 system-ui, sans-serif; color: #1d2b1f; background: #fff; }
-header { display: flex; align-items: center; gap: 0.6rem; background: #24452f; color: #fff; padding: calc(env(safe-area-inset-top) + 0.6rem) 1rem 0.6rem; }
+/* Fest am oberen Rand: iOS legt sonst einen Nebel über die Zeile mit Uhrzeit und Akku. */
+header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 0.6rem; background: #24452f; color: #fff; padding: calc(env(safe-area-inset-top) + 0.6rem) 1rem 0.6rem; }
 h1 { font-size: 1.2rem; margin: 0; }
 h2 { font-size: 1.15rem; }
 main { max-width: 640px; margin: 0 auto; padding: 1rem 1rem calc(env(safe-area-inset-bottom) + 1rem); }

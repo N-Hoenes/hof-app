@@ -52,7 +52,7 @@ async function open({ hosts, port, hashes }, wait) {
 		winner = await limit(Promise.any(sessions.map((s) => s.ready.then(() => s))), wait);
 		return winner;
 	} catch (error) {
-		throw error instanceof AggregateError ? new Error('Der Hof ist nicht erreichbar.') : error;
+		throw error instanceof AggregateError ? new Error('Der Hof-Server oder Raspberry Pi ist nicht erreichbar.') : error;
 	} finally {
 		for (const session of sessions) if (session !== winner) close(session);
 	}
@@ -183,7 +183,7 @@ async function connect() {
 
 function connected() {
 	if (current) return Promise.resolve(current);
-	if (!connecting && (navigator.onLine === false || Date.now() - failedAt < REST_MS)) return Promise.reject(new Error('Der Hof ist nicht erreichbar.'));
+	if (!connecting && (navigator.onLine === false || Date.now() - failedAt < REST_MS)) return Promise.reject(new Error('Der Hof-Server oder Raspberry Pi ist nicht erreichbar.'));
 	connecting ??= connect()
 		.catch((error) => {
 			if (!(error instanceof GateError)) failedAt = Date.now();
