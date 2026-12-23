@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="de">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https:; img-src 'self' data:; media-src 'self' blob: mediastream:; object-src 'none'; base-uri 'none'; form-action 'none'" />
+		<meta name="theme-color" content="#24452f" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-title" content="Schlagkartei" />
+		<title>Ackerschlagkartei</title>
+		<link rel="manifest" href="manifest.webmanifest" />
+		<link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="icons/icon-192.png" />
+		<link rel="stylesheet" href="app.css" />
+		<script src="jsQR.js" defer></script>
+		<script src="starter.js" type="module"></script>
+	</head>
+	<body>
+		<header><img src="icons/icon.svg" alt="" width="36" height="36" /><h1>Ackerschlagkartei</h1></header>
+		<main>
+			<p class="note">Testfassung: bitte nur erfundene Daten eintragen.</p>
+			<p id="message" role="status" hidden></p>
+			<section id="install" hidden>
+				<h2>1. App auf den Startbildschirm legen</h2>
+				<p><strong>iPhone (Safari):</strong> Teilen-Symbol antippen, dann „Zum Home-Bildschirm“.</p>
+				<p><strong>Android (Chrome):</strong> Menü mit den drei Punkten, dann „Zum Startbildschirm hinzufügen“ und „Installieren“.</p>
+				<p>Danach die App vom Startbildschirm öffnen und dort weitermachen.</p>
+				<button id="anyway" class="link">Hier im Browser weitermachen</button>
+			</section>
+			<section id="pairing" hidden>
+				<h2 id="pairingTitle">2. Mit dem Hof koppeln</h2>
+				<p>Das Handy muss im Hof-WLAN sein. Am PC in der Ackerschlagkartei „Betrieb“ öffnen und unter „Handys“ auf „Handy koppeln“ klicken.</p>
+				<label for="name">Name dieses Handys</label>
+				<input id="name" maxlength="40" autocomplete="off" placeholder="z. B. Handy Anna" />
+				<button id="scan">QR-Code scannen</button>
+				<video id="video" playsinline muted hidden></video>
+				<button id="back" class="link" hidden>Abbrechen</button>
+			</section>
+			<section id="ready" hidden>
+				<h2>Mit dem Hof gekoppelt</h2>
+				<p id="contact"></p>
+				<button id="start">App öffnen</button>
+				<button id="check" class="secondary">Verbindung prüfen</button>
+				<button id="again" class="secondary">Neu koppeln</button>
+				<button id="reset" class="link">App auf diesem Handy zurücksetzen</button>
+			</section>
+			<details>
+				<summary>Angaben für die Fehlersuche</summary>
+				<pre id="info"></pre>
+			</details>
+		</main>
+	</body>
+</html>

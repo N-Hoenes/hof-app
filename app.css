@@ -1,0 +1,19 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 18px/1.5 system-ui, sans-serif; color: #1d2b1f; background: #fff; }
+header { display: flex; align-items: center; gap: 0.6rem; background: #24452f; color: #fff; padding: calc(env(safe-area-inset-top) + 0.6rem) 1rem 0.6rem; }
+h1 { font-size: 1.2rem; margin: 0; }
+h2 { font-size: 1.15rem; }
+main { max-width: 640px; margin: 0 auto; padding: 1rem 1rem calc(env(safe-area-inset-bottom) + 1rem); }
+.note { background: #ffe3b8; color: #5a2c00; padding: 0.6rem 0.8rem; border-radius: 8px; }
+label { display: block; font-weight: 600; margin-top: 0.8rem; }
+input, button { font: inherit; width: 100%; min-height: 52px; border-radius: 8px; margin: 0.35rem 0; }
+input { padding: 0 0.8rem; border: 1px solid #7a8a7c; }
+button { border: 0; background: #24452f; color: #fff; font-weight: 600; }
+button.secondary { background: #fff; color: #24452f; border: 2px solid #24452f; }
+button.link { background: none; color: #8a1c1c; text-decoration: underline; font-weight: 400; }
+video { width: 100%; border-radius: 8px; background: #000; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.8rem; }
+#message { padding: 0.6rem 0.8rem; border-radius: 8px; background: #e6f0e4; }
+#message.error { background: #fbe3e0; color: #6d1410; }
