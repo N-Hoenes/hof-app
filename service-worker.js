@@ -4,7 +4,7 @@
 import { keep, onOpen } from './versions.js';
 
 // VERSION bei jeder Änderung am Starter erhöhen, sonst behalten die Handys die alten Dateien.
-const VERSION = 3;
+const VERSION = 4;
 const CACHE = `hof-starter-${VERSION}`;
 const FILES = [
 	'index.html', 'app.css', 'starter.js', 'link.js', 'ui.js', 'store.js', 'versions.js', 'bridge.js', 'jsQR.js', 'manifest.webmanifest',
