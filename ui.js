@@ -2,6 +2,7 @@
 // Holt die Oberfläche vom eigenen Pi und legt sie im Cache ab. Der Service Worker startet sie
 // beim nächsten Öffnen, auch ohne Netz. So passt die App immer zur Version auf dem Pi.
 import { ask } from './link.js';
+import { keep, onFailure, onStarted, wanted } from './versions.js';
 
 export const BASE = new URL('./', import.meta.url).pathname;
 const STATE = 'hof-state';
@@ -60,15 +61,18 @@ async function unpack(bundle) {
 
 let running = null;
 
-/** Lädt die Oberfläche `version`, wenn sie noch nicht auf dem Handy liegt. */
-export function installUi(version, onProgress) {
-	running ??= install(version, onProgress).finally(() => (running = null));
+/**
+ * Lädt die Oberfläche `version`, wenn sie noch nicht auf dem Handy liegt. Eine, die nicht starten
+ * wollte, nur auf ausdrücklichen Wunsch (`retry`).
+ */
+export function installUi(version, { onProgress, retry = false } = {}) {
+	running ??= install(version, onProgress, retry).finally(() => (running = null));
 	return running;
 }
 
-async function install(version, onProgress) {
+async function install(version, onProgress, retry) {
 	const state = await readState();
-	if (!version || version === (state.next ?? state.active)) return;
+	if (!wanted(retry ? { ...state, bad: undefined } : state, version)) return;
 	const { head, body } = await ask({ type: 'ui' }, { onProgress });
 	const name = `hof-ui-${head.version}`;
 	const cache = await caches.open(name);
@@ -83,4 +87,22 @@ async function install(version, onProgress) {
 	}
 	// Erst jetzt gilt sie: Ein Abbruch vorher lässt die alte Oberfläche unberührt.
 	await writeState({ ...(await readState()), next: head.version });
+}
+
+/** Die Oberfläche läuft: Die vorige wird nicht mehr gebraucht. */
+export async function confirmStart() {
+	const before = await readState();
+	if (!before.trial) return;
+	const state = onStarted(before);
+	await writeState(state);
+	const kept = keep(state).map((version) => `hof-ui-${version}`);
+	for (const name of await caches.keys()) if (name.startsWith('hof-ui-') && !kept.includes(name)) await caches.delete(name);
+}
+
+/** Die Oberfläche startet nicht. `true`, wenn es eine vorige gibt und Neuladen sie öffnet. */
+export async function rejectStart() {
+	const before = await readState();
+	if (!before.trial || !before.previous) return false;
+	await writeState(onFailure(before));
+	return true;
 }

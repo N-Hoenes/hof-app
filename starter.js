@@ -98,7 +98,7 @@ async function loadUi() {
 	await ask({ type: 'hello' }); // stellt die Verbindung her, uiVersion ist danach bekannt
 	await Promise.resolve();
 	if (!uiVersion) throw new Error('Der Hof kann die App gerade nicht liefern. Bitte in einer Minute noch einmal versuchen.');
-	await installUi(uiVersion, (bytes) => say(`Die App wird vom Hof geladen … ${Math.round(bytes / 1024)} KB`));
+	await installUi(uiVersion, { retry: true, onProgress: (bytes) => say(`Die App wird vom Hof geladen … ${Math.round(bytes / 1024)} KB`) });
 	await navigator.serviceWorker.ready;
 }
 
